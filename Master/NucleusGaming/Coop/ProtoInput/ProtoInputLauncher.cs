@@ -216,10 +216,6 @@ namespace Nucleus.Gaming.Coop.ProtoInput
             {
                 ProtoInput.protoInput.SetReregisterinput(instanceHandle, gen.ProtoInput.ReRegisterInput);
             }
-            if (gen.ProtoInput.PointerInMouse)
-            {
-                ProtoInput.protoInput.SetPointerInMouse(instanceHandle, gen.ProtoInput.PointerInMouse);
-            }
 
             if (gen.ProtoInput.MessageSubWindows)
             {
@@ -348,6 +344,11 @@ namespace Nucleus.Gaming.Coop.ProtoInput
             if (gen.ProtoInput.KeyboardButtonFilter)
             {
                 ProtoInput.protoInput.EnableMessageFilter(instanceHandle, ProtoInput.ProtoMessageFilterIDs.KeyboardButtonFilterID);
+            }
+
+            if (gen.ProtoInput.PointerInMouse)
+            {
+                ProtoInput.protoInput.EnableMessageFilter(instanceHandle, ProtoInput.ProtoMessageFilterIDs.PointerMessageTranslatorID);
             }
 
             ProtoInput.protoInput.SetMoveWindowDontResize(instanceHandle, gen.ProtoInput.MoveWindowHook == MoveWindowHook.DontResize);
